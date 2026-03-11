@@ -1,6 +1,8 @@
-name: ML CI Pipeline
+name: CI Pipeline
 
-on: [push]
+on:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
@@ -8,9 +10,9 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@v3
 
-      - name: Install Python
+      - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
@@ -18,11 +20,8 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build Docker Image
+      - name: Run tests
+        run: pytest
+
+      - name: Build Docker image
         run: docker build -t ml-devops-demo .
-
-      - name: Run Docker Container
-        run: docker run ml-devops-demo
-
-        name: Deploy Container
-        run: docker run ml-devops-demo
